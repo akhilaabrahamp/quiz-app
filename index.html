@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Quiz App</title>
+<style>
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    margin: 0;
+    background: #f3f6fc;
+    color: #333;
+  }
+
+  header {
+    background-color: #2196f3;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    font-size: 22px;
+    font-weight: 600;
+  }
+
+  .container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+    text-align: center;
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 28px;
+    margin-bottom: 15px;
+  }
+
+  h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+  }
+
+  .question {
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 25px;
+  }
+
+  .btn {
+    background: #2196f3;
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    margin: 6px 0;
+    font-size: 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 80%;
+    max-width: 350px;
+    transition: background 0.3s;
+  }
+
+  .btn:hover {
+    background: #1976d2;
+  }
+
+  .btn-secondary {
+    background: #f44336;
+  }
+
+  .btn-secondary:hover {
+    background: #c62828;
+  }
+
+  .result {
+    font-size: 22px;
+    margin: 10px 0;
+  }
+
+  .stats {
+    margin: 20px 0;
+    font-size: 18px;
+  }
+
+  footer {
+    text-align: center;
+    padding: 15px;
+    color: #777;
+  }
+</style>
+</head>
+<body>
+
+<header>Simple Quiz App</header>
+
+<div class="container" id="app"></div>
+
+<footer>© 2025 Simple Quiz App</footer>
+
+<script>
+  // Questions list
+  const questions = [
+    {
+      question: "What is the capital of France?",
+      answers: [
+        { text: "Berlin", score: 0 },
+        { text: "Madrid", score: 0 },
+        { text: "Paris", score: 1 },
+        { text: "Lisbon", score: 0 }
+      ]
+    },
+    {
+      question: "Who developed Flutter?",
+      answers: [
+        { text: "Apple", score: 0 },
+        { text: "Google", score: 1 },
+        { text: "Microsoft", score: 0 },
+        { text: "Amazon", score: 0 }
+      ]
+    },
+    {
+      question: "What language is used to write Flutter apps?",
+      answers: [
+        { text: "Kotlin", score: 0 },
+        { text: "Swift", score: 0 },
+        { text: "Dart", score: 1 },
+        { text: "Java", score: 0 }
+      ]
+    }
+  ];
+
+  let quizStarted = false;
+  let questionIndex = 0;
+  let totalScore = 0;
+
+  const app = document.getElementById("app");
+
+  function startQuiz() {
+    quizStarted = true;
+    questionIndex = 0;
+    totalScore = 0;
+    renderQuestion();
+  }
+
+  function answerQuestion(score) {
+    totalScore += score;
+    questionIndex++;
+    if (questionIndex < questions.length) {
+      renderQuestion();
+    } else {
+      renderResult();
+    }
+  }
+
+  function resetQuiz() {
+    quizStarted = false;
+    questionIndex = 0;
+    totalScore = 0;
+    renderStart();
+  }
+
+  function exitApp() {
+    if (confirm("Are you sure you want to exit the quiz?")) {
+      window.close(); // may not work in all browsers
+      alert("You can close this tab to exit the app.");
+    }
+  }
+
+  function renderStart() {
+    app.innerHTML = `
+      <h1>Welcome to the Quiz!</h1>
+      <p style="font-size: 20px;">Total Questions: ${questions.length}</p>
+      <button class="btn" onclick="startQuiz()">Start Quiz</button>
+    `;
+  }
+
+  function renderQuestion() {
+    const q = questions[questionIndex];
+    let html = `
+      <h2>Question ${questionIndex + 1} of ${questions.length}</h2>
+      <div class="question">${q.question}</div>
+    `;
+
+    q.answers.forEach(ans => {
+      html += `<button class="btn" onclick="answerQuestion(${ans.score})">${ans.text}</button>`;
+    });
+
+    app.innerHTML = html;
+  }
+
+  function renderResult() {
+    const correct = totalScore;
+    const incorrect = questions.length - totalScore;
+    app.innerHTML = `
+      <h1>🎉 Quiz Completed!</h1>
+      <div class="result">Your Score: ${totalScore} / ${questions.length}</div>
+      <div class="stats">✅ Correct: ${correct}</div>
+      <div class="stats">❌ Incorrect: ${incorrect}</div>
+      <button class="btn" onclick="resetQuiz()">Restart Quiz</button>
+      <button class="btn btn-secondary" onclick="exitApp()">Exit App</button>
+    `;
+  }
+
+  // Initialize
+  renderStart();
+</script>
+
+</body>
+</html>
